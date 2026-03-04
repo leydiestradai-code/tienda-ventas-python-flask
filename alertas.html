@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alertas de Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Productos con Bajo Stock</h1>
+
+    {% if alertas and alertas|length > 0 %}
+        <p>Los siguientes productos han alcanzado o superado su límite mínimo:</p>
+        <div class="grid-alertas">
+            {% for p in alertas %}
+                <div class="card" style="border-left: 5px solid #ff4d4d; margin-bottom: 10px; padding: 15px; background: #fff5f5;">
+                    <strong style="font-size: 1.2em;">{{ p["nombre"] }}</strong><br>
+                    <span><strong>Código:</strong> {{ p["codigo"] }}</span><br>
+                    <span style="color: #d32f2f;">
+                        <strong>Stock Actual:</strong> {{ p["stock"] }}
+                    </span><br>
+                    <small>Límite mínimo configurado: {{ p["stock_min"] }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card" style="background: #e8f5e9; padding: 20px; text-align: center;">
+            <p><strong>Todo en orden.</strong> No hay productos con stock crítico en este momento.</p>
+        </div>
+    {% endif %}
+
+    <br>
+    <a href="/"><button class="btn">Volver</button></a>
+</div>
+</body>
+</html>

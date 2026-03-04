@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mapa de Pasillos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Distribución de Pasillos por Categoría</h1>
+
+    <div class="grid-pasillos">
+        {% for pasillo, prods in pasillos.items() %}
+        <div class="pasillo-card">
+            {% set cat = prods[0]['categoria'] %}
+            
+            {% if cat == 'Bebidas' %}
+                {% set ext = '.png' %}
+            {% else %}
+                {% set ext = '.jpg' %}
+            {% endif %}
+
+            <img src="{{ url_for('static', filename='img/' + cat + ext) }}" 
+                 class="pasillo-header-img" 
+                 alt="{{ cat }}"
+                 onerror="this.src='https://via.placeholder.com/400x150?text=SGA+Pasillo'">
+
+            <div class="pasillo-body">
+                <h2 class="pasillo-titulo">
+                    Pasillo {{ pasillo }}
+                    <span class="categoria-tag">{{ cat }}</span>
+                </h2>
+                
+                <ul class="lista-productos">
+                    {% for p in prods %}
+                    <li>
+                        <span>{{ p['nombre'] }}</span>
+                        <span style="font-weight: bold; color: #27ae60;">S/ {{ "%.2f"|format(p['precio']) }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; margin-bottom: 40px;">
+        <a href="/"><button class="btn">Volver</button></a>
+    </div>
+</div>
+</body>
+</html>

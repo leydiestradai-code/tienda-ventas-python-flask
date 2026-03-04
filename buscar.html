@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resultado de Búsqueda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Resultados para DNI: {{ dni }}</h2>
+
+    {% if ventas and ventas|length > 0 %}
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+                <th>Acción</th> </tr>
+        </thead>
+        <tbody>
+            {% for v in ventas %}
+            <tr>
+                <td>{{ v["fecha"] }}</td>
+                <td>{{ v["producto"] }}</td>
+                <td>{{ v["cantidad"] }}</td>
+                <td>S/ {{ "%.2f"|format(v["total"]) }}</td>
+                <td>
+                    <a href="/descargar_boleta/{{ v['id_venta'] }}" class="btn" style="padding: 5px 10px; font-size: 0.8em; background: #27ae60;">
+                        Descargar Boleta
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No se encontraron compras para este DNI.</p>
+    {% endif %}
+    
+    <br>
+    <a href="/"><button class="btn">Volver al Inicio</button></a>
+</div>
+</body>
+</html>

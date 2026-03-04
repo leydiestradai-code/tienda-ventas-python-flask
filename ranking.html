@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ranking VIP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Ranking de Clientes VIP</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>POS</th>
+                <th>CLIENTE</th>
+                <th>DNI</th>
+                <th>TOTAL GASTADO</th>
+                <th># COMPRAS</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in ranking %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ c['cliente_nombre'] }}</td>
+                <td>{{ c['dni'] }}</td>
+                <td>S/ {{ "%.2f"|format(c['total_gastado']) }}</td>
+                <td>{{ c['n_compras'] }}</td> </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a href="/"><button class="btn">Volver</button></a>
+</div>
+</body>
+</html>

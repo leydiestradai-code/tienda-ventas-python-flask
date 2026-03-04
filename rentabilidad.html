@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis de Rentabilidad</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="container">
+    <section class="seccion">
+        <h1>Análisis de Rentabilidad</h1>
+        <p><center>Este informe muestra qué productos generan más utilidad neta para la tienda.</center></p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>PRODUCTO</th>
+                    <th>PRECIO VENTA</th>
+                    <th>MARGEN UNIT.</th>
+                    <th>UNID. VENDIDAS</th>
+                    <th>GANANCIA TOTAL</th>
+                    <th>RENTAB. %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in lista %}
+                    <tr>
+                        <td>{{ p['nombre'] }}</td>
+                        <td>S/ {{ "%.2f"|format(p['precio']) }}</td>
+                        <td>S/ {{ "%.2f"|format(p['precio'] - p['costo']) }}</td>
+                        <td>{{ p['vendidos'] }}</td>
+                        <td style="color: green; font-weight: bold;">S/ {{ "%.2f"|format(p['utilidad']) }}</td>
+                        <td>
+                            {% if p['precio'] > 0 %}
+                                {{ "%.1f"|format(((p['precio'] - p['costo']) / p['precio']) * 100) }}%
+                            {% else %} 0% {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <a href="/"><button class="btn">Volver</button></a>
+</div>
+</body>
+</html>
